@@ -1,0 +1,121 @@
+layout,ref,side,value_or_role,footprint,selection
+EEGAmp_SMT_MountHole,C1,Bottom,10u,C0603_AC,Nonpolar low leakage. Verify body and effective C.
+EEGAmp_SMT_MountHole,C2,Bottom,820p,C0402,C0G 5%
+EEGAmp_SMT_MountHole,C3,Bottom,100n,C0402,X7R
+EEGAmp_SMT_MountHole,C4,Bottom,1u,C0402,X5R or X7R
+EEGAmp_SMT_MountHole,D1,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_MountHole,D2,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_MountHole,EN,Top,REF IN,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole,H1,Top,SENSE,SNAP,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole,JP2,Top,Host interface,1X04,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole,R1,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R2,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R3,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R4,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R5,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R6,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R7,Bottom,22k,R0402,1%
+EEGAmp_SMT_MountHole,R8,Bottom,4.42M,R0402,1%
+EEGAmp_SMT_MountHole,R9,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R10,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole,R11,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole,R12,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole,R13,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole,R14,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole,U1,Top,TLV9064IDR,SOIC127P600X175-14N,Verify package and pin 1
+EEGAmp_SMT_MountHole_Castellated,C1,Bottom,10u,C0603_AC,Nonpolar low leakage. Verify body and effective C.
+EEGAmp_SMT_MountHole_Castellated,C2,Bottom,820p,C0402,C0G 5%
+EEGAmp_SMT_MountHole_Castellated,C3,Bottom,100n,C0402,X7R
+EEGAmp_SMT_MountHole_Castellated,C4,Bottom,1u,C0402,X5R or X7R
+EEGAmp_SMT_MountHole_Castellated,D1,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_MountHole_Castellated,D2,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_MountHole_Castellated,EN,Top,REF IN,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole_Castellated,H1,Top,SENSE,SNAP,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole_Castellated,JP2,Top,Host interface,1X04,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_MountHole_Castellated,R1,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R2,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R3,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R4,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R5,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R6,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R7,Bottom,22k,R0402,1%
+EEGAmp_SMT_MountHole_Castellated,R8,Bottom,4.42M,R0402,1%
+EEGAmp_SMT_MountHole_Castellated,R9,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R10,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_MountHole_Castellated,R11,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole_Castellated,R12,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole_Castellated,R13,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole_Castellated,R14,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_MountHole_Castellated,U1,Top,TLV9064IDR,SOIC127P600X175-14N,Verify package and pin 1
+EEGAmp_SMT_OPA4377,C1,Bottom,10u,C0603_AC,Nonpolar low leakage. Verify body and effective C.
+EEGAmp_SMT_OPA4377,C2,Bottom,820p,C0402,C0G 5%
+EEGAmp_SMT_OPA4377,C3,Bottom,100n,C0402,X7R
+EEGAmp_SMT_OPA4377,C4,Bottom,1u,C0402,X5R or X7R
+EEGAmp_SMT_OPA4377,D1,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_OPA4377,D2,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_OPA4377,EN,Top,REF IN,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_OPA4377,EP,Top,SENSE,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_OPA4377,IC1,Top,OPA4377AIPWR,SOP65P640X120-14N,Verify package and pin 1
+EEGAmp_SMT_OPA4377,JP2,Top,Host interface,1X04,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_OPA4377,R1,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R2,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R3,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R4,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R5,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R6,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R7,Bottom,22k,R0402,1%
+EEGAmp_SMT_OPA4377,R8,Bottom,4.42M,R0402,1%
+EEGAmp_SMT_OPA4377,R9,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R10,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_OPA4377,R11,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_OPA4377,R12,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_OPA4377,R13,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_OPA4377,R14,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_TL084,C1,Bottom,10u,C0603_AC,Nonpolar low leakage. Verify body and effective C.
+EEGAmp_SMT_TL084,C2,Bottom,820p,C0402,C0G 5%
+EEGAmp_SMT_TL084,C3,Bottom,100n,C0402,X7R
+EEGAmp_SMT_TL084,C4,Bottom,1u,C0402,X5R or X7R
+EEGAmp_SMT_TL084,D1,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_TL084,D2,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_SMT_TL084,EN,Top,REF IN,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_TL084,EP,Top,SENSE,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_TL084,JP2,Top,Host interface,1X04,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_SMT_TL084,R1,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R2,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R3,Top,1k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R4,Top,4.02k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R5,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R6,Bottom,10k,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R7,Bottom,22k,R0402,1%
+EEGAmp_SMT_TL084,R8,Bottom,4.42M,R0402,1%
+EEGAmp_SMT_TL084,R9,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R10,Bottom,10M,R0402,0.1% matched ratios
+EEGAmp_SMT_TL084,R11,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_TL084,R12,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_TL084,R13,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_TL084,R14,Top,1M,RL1206,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_SMT_TL084,U1,Top,TLV9064IDR,SOIC127P600X175-14N,Verify package and pin 1
+EEGAmp_Thruhole,C1,Top,10u,C2.5-2,Nonpolar low leakage. Verify body and effective C.
+EEGAmp_Thruhole,C2,Top,820p,C2.5-2,C0G 5%
+EEGAmp_Thruhole,C3,Top,100n,C2.5-2,X7R
+EEGAmp_Thruhole,C4,Top,1u,C2.5-2,X5R or X7R
+EEGAmp_Thruhole,D1,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_Thruhole,D2,Bottom,BAV199,DUAL23,Nexperia SOT23. Pin 3 at input. Characterize leakage and injection.
+EEGAmp_Thruhole,EN,Top,REF IN,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_Thruhole,EP,Top,SENSE,LEAD,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_Thruhole,JP2,Top,Host interface,1X04,PCB feature. Fixture hardware unspecified. Verify mechanical fit.
+EEGAmp_Thruhole,R1,Top,1k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R2,Top,4.02k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R3,Top,1k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R4,Top,4.02k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R5,Top,10k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R6,Top,10k,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R7,Top,22k,0204/5,1%
+EEGAmp_Thruhole,R8,Top,4.42M,0204/5,1%
+EEGAmp_Thruhole,R9,Top,10M,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R10,Top,10M,0204/5,0.1% matched ratios
+EEGAmp_Thruhole,R11,Top,1M,AXIAL76,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_Thruhole,R12,Top,1M,AXIAL76,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_Thruhole,R13,Top,1M,AXIAL76,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_Thruhole,R14,Top,1M,AXIAL76,"Separate 0.1% target. Qualify voltage, pulse, moisture and failure behavior. No jumpers or arrays."
+EEGAmp_Thruhole,U1,Top,TLV2374IN,PDIP14_762,Verify package and pin 1

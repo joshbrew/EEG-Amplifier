@@ -1,0 +1,6 @@
+layout,pads,nets,vias,min_different_net_mm_unfilled,min_edge_mm_excluding_half_holes,min_raw_to_powered_core_mm_unfilled,netlist,connected_without_pours,input_topology
+EEGAmp_SMT_MountHole,62,18,21,0.16042,0.37,7.3,PASS,PASS,PASS
+EEGAmp_SMT_MountHole_Castellated,62,18,21,0.16333,0.35,7.3,PASS,PASS,PASS
+EEGAmp_SMT_OPA4377,62,18,16,0.16395,0.35,7.3,PASS,PASS,PASS
+EEGAmp_SMT_TL084,62,18,20,0.16042,0.35,7.3,PASS,PASS,PASS
+EEGAmp_Thruhole,62,18,4,0.16395,0.4,9.5855,PASS,PASS,PASS
