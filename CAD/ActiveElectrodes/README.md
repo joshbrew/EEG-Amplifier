@@ -58,6 +58,10 @@ Use straight-through five-position JST SH cables. The heads use **SM05B-SRSS-TB*
 * **Three-pin reference headers** J7 and J8 use a different pin order from the five-pin sockets. Follow the [carrier pin list](Signals/Pinout.csv).
 * **Fixture supply** enters J5 as floating regulated 5 V. The carrier provides approximately 4.4 V at VHEAD. J6 also requires the Node accessory supply. The carrier EEPROM identifies the carrier. Record the head type and link positions separately.
 
+## Noise estimates
+
+[Input-referred noise by band](../../Noise/README.md) · [Fixed and selectable head results](../../Noise/Results.csv)
+
 ## Verification
 
 Use a passive electrode simulator. With power off, verify every cable and check the J9 state. Confirm the two supply feeds and midpoint before injecting a small differential signal. Measure head output on pin 4 and then the corresponding ADC input. Check gain, polarity, common-mode pickup, overload recovery and noise for each selected bandwidth.

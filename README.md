@@ -1,5 +1,7 @@
 # Active EEG and EMG electrodes
 
+[Board gallery](images/README.md) · [Libraries](CAD/libraries/README.md) · [Schematics and parts](CAD/ActiveElectrodes/README.md) · [Noise analysis](Noise/README.md) · [Original reference PDF](EEG_Active_electrode_design.pdf)
+
 The **OPA4325 active electrode** amplifies one signal against a buffered reference. Three solder links set the analog gain and bandwidth. The same four-channel carrier accepts the adjustable electrode and the smaller fixed-gain versions.
 
 | [Signal input and amplifier](CAD/ActiveElectrodes/Electrode/Electrode.sch) | [Gain and filter links](CAD/ActiveElectrodes/Electrode/Selectors.csv) |
@@ -20,6 +22,25 @@ Read the links in **L, M, H** order. A **1** means connected and a **0** means o
 | **EMG** | 010 | 75× | 30× | Capture faster muscle signals with lower gain and wider bandwidth. |
 
 The EEG settings support **1–45 Hz**, **30–50 Hz** and **0.5–100 Hz** analysis on the same hardware. The EMG profile targets **20–450 Hz**. Those bands are selected in software. See the [analog corner frequencies](CAD/ActiveElectrodes/Electrode/Analog.csv) and [jumper settings](CAD/ActiveElectrodes/Electrode/Settings.csv).
+
+## Theoretical noise by band
+
+These estimates refer noise back to the two electrode inputs. The model includes the active reference, signal amplifier, carrier and a BLE 6 Node using the ADS131M04 at gain 1. All values are **µV RMS** for ideal zero-ohm sources at 300 K.
+
+| Profile | Band | Board resistors | Analog total | With ADC estimate |
+|---|---:|---:|---:|---:|
+| EEG · 101 | 1–45 Hz | 0.453 | 0.837 | **0.837** |
+| Gamma · 101 | 30–50 Hz | 0.318 | 0.411 | **0.412** |
+| Wide EEG · 101 | 0.5–100 Hz | 0.678 | 1.066 | **1.066** |
+| EMG · 010 | 20–450 Hz | 1.403 | 1.571 | **1.573** |
+
+The columns are cumulative. **Analog total** includes resistor and op-amp noise. The last column adds an estimate of converter noise. These are theoretical values. Motion, contact impedance and external interference can raise the measured floor.
+
+For **30–50 Hz**, both EEG settings give about **0.41 µV RMS**. Higher gain reduces the ADC contribution but has little effect on the noise generated at the inputs. Use the lower gain when headroom matters.
+
+![Filtered input noise for all four analysis bands](Noise/BandNoise.png)
+
+[Noise model and assumptions](Noise/README.md) · [All 22 cases, including fixed heads and 10 kΩ sources](Noise/Results.csv) · [Band-pass coefficients](Noise/Profiles.json)
 
 ## Input circuit
 
@@ -47,14 +68,10 @@ The two fixed heads share a compact layout. Choose the BOM before assembly.
 | **Fixed EEG** | 47 µF | 150 pF | 4.42 MΩ | [Schematic](CAD/ActiveElectrodes/FixedEEG/FixedEEG.sch) · [Board](CAD/ActiveElectrodes/FixedEEG/FixedEEG.brd) · [BOM](CAD/ActiveElectrodes/FixedEEG/BOM.csv) |
 | **Fixed EMG** | 1 µF | 330 pF | 330 kΩ | [Schematic](CAD/ActiveElectrodes/FixedEMG/FixedEMG.sch) · [Board](CAD/ActiveElectrodes/FixedEMG/FixedEMG.brd) · [BOM](CAD/ActiveElectrodes/FixedEMG/BOM.csv) |
 
-## Earlier designs
-
-The [four-wire quad amplifiers](CAD/DifferentialAmps/) and [five-wire quad amplifiers](CAD/DifferentialAmps/FiveWire/) have separate assembly guides, schematics and board images. Use the gain and noise figures for the exact circuit you build. Match the connector and folder before ordering parts.
-
-The [circuit studies](CAD/DifferentialAmps/quadamp/) and [OPA202 layouts](CAD/GainAmps/) are retained for reference. **Do not build the two through-hole OPA202 designs as drawn.** Their feedback connects to the non-inverting input.
-
 ## Verification
 
-[Connectivity checks](CAD/Connectivity.csv) cover 15 schematic and board pairs. Evaluate these prototypes with an electrode simulator. No human-use safety qualification or measured noise floor is claimed.
+[Connectivity checks](CAD/Connectivity.csv) cover the selectable signal electrode, fixed EEG and EMG builds, active reference and four-channel carrier. The fixed builds share a layout. The reference and carrier are common to all three signal-head configurations.
 
-EAGLE drawings by Josh Brewster. [Active electrode design reference](EEG_Active_electrode_design.pdf) by Abishek Parikh. [License](LICENSE).
+Evaluate the assemblies with a passive electrode simulator. Hardware noise and human-use safety have not been validated.
+
+EAGLE drawings by Josh Brewster. Original [active electrode design reference](EEG_Active_electrode_design.pdf) by Abishek Parikh. [License](LICENSE).

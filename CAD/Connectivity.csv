@@ -1,14 +1,4 @@
 ﻿Board file,Part count,Matched contacts,Schematic segments,JP2 or J1 contacts
-CAD/DifferentialAmps/EEGAmp_SMT_TL084.brd,17,49,41,VDD / VREF / GND / AOUT
-CAD/DifferentialAmps/EEGAmp_SMT_MountHole.brd,19,49,41,VDD / VREF / GND / AOUT
-CAD/DifferentialAmps/EEGAmp_SMT_MountHole_Castellated.brd,19,49,41,VDD / VREF / GND / AOUT
-CAD/DifferentialAmps/EEGAmp_SMT_OPA4377.brd,17,49,42,VDD / VREF / GND / AOUT
-CAD/DifferentialAmps/EEGAmp_Thruhole.brd,17,49,41,VDD / VREF / GND / AOUT
-CAD/DifferentialAmps/FiveWire/EEGAmp_SMT_TL084.brd,24,63,49,VDD / VREF / GND / AOUT / SIG_N
-CAD/DifferentialAmps/FiveWire/EEGAmp_SMT_MountHole.brd,24,63,49,VDD / VREF / GND / AOUT / SIG_N
-CAD/DifferentialAmps/FiveWire/EEGAmp_SMT_MountHole_Castellated.brd,24,63,49,VDD / VREF / GND / AOUT / SIG_N
-CAD/DifferentialAmps/FiveWire/EEGAmp_SMT_OPA4377.brd,24,63,50,VDD / VREF / GND / AOUT / SIG_N
-CAD/DifferentialAmps/FiveWire/EEGAmp_Thruhole.brd,24,63,49,VDD / VREF / GND / AOUT / SIG_N
 CAD/ActiveElectrodes/Electrode/Electrode.brd,31,78,70,VDD / VREF / GND / AOUT / SIG_N
 CAD/ActiveElectrodes/FixedEEG/FixedEEG.brd,23,62,62,VDD / VREF / GND / AOUT / SIG_N
 CAD/ActiveElectrodes/FixedEMG/FixedEMG.brd,23,62,62,VDD / VREF / GND / AOUT / SIG_N
