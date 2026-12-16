@@ -319,6 +319,7 @@
               </devices>
             </deviceset>
             <deviceset name="U1" prefix="U" uservalue="yes">
+          <description>Texas Instruments OPA387DBVR | Single, SOT-23-5, DBV | Zero-drift amplifier | https://www.ti.com/lit/ds/symlink/opa4387.pdf</description>
               <gates>
                 <gate name="G$1" symbol="U1" x="0" y="0" />
               </gates>
@@ -511,7 +512,7 @@
       <parts>
         <part name="J1" library="DUO30" deviceset="J1" device="" value="SM05B-SRSS-TB" />
         <part name="J2" library="DUO30" deviceset="J2" device="" value="REF_IN" />
-        <part name="U1" library="DUO30" deviceset="U1" device="" value="OPA325IDBVR" />
+        <part name="U1" library="DUO30" deviceset="U1" device="" value="OPA387DBVR" />
         <part name="D1" library="DUO30" deviceset="D1" device="" value="BAV199,215" />
         <part name="R1" library="DUO30" deviceset="R1" device="" value="68k 0.1%" />
         <part name="R2" library="DUO30" deviceset="R2" device="" value="68k 0.1%" />

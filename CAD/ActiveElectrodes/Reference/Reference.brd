@@ -375,7 +375,7 @@
         <element name="J2" library="DUO30" package="TIP" value="REF_IN" x="1.96" y="5.62" rot="R0" smashed="yes">
           <attribute name="NAME" x="1.96" y="5.62" size="0.6" layer="25" rot="R0" align="center" />
         </element>
-        <element name="U1" library="DUO30" package="DBV5" value="OPA325IDBVR" x="8.78" y="5.87" rot="MR180" smashed="yes">
+        <element name="U1" library="DUO30" package="DBV5" value="OPA387DBVR" x="8.78" y="5.87" rot="MR180" smashed="yes">
           <attribute name="NAME" x="11.06" y="6.15" size="0.6" layer="26" rot="MR0" align="center" />
         </element>
         <element name="D1" library="DUO30" package="DIO3" value="BAV199,215" x="4.94" y="6.28" rot="MR180" smashed="yes">

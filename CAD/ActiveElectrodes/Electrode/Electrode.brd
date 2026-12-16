@@ -547,7 +547,7 @@
         <element name="EP" library="DUO30" package="TIP" value="SENSE" x="1.64" y="4.8" rot="R0" smashed="yes">
           <attribute name="NAME" x="1.64" y="4.8" size="0.6" layer="25" rot="R0" align="center" />
         </element>
-        <element name="U1" library="DUO30" package="PW14" value="OPA4325IPWR" x="10.2" y="4.8" rot="R0" smashed="yes">
+        <element name="U1" library="DUO30" package="PW14" value="OPA4387PWR" x="10.2" y="4.8" rot="R0" smashed="yes">
           <attribute name="NAME" x="10.2" y="4.8" size="0.6" layer="25" rot="R0" align="center" />
         </element>
         <element name="R11" library="DUO30" package="0603" value="68k 0.1%" x="1.5" y="2.29" rot="R270" smashed="yes">

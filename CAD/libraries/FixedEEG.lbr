@@ -424,6 +424,7 @@
           </devices>
         </deviceset>
         <deviceset name="U1" prefix="U" uservalue="yes">
+          <description>Texas Instruments OPA4387PWR | Quad, TSSOP-14, PW | Zero-drift amplifier | https://www.ti.com/lit/ds/symlink/opa4387.pdf</description>
           <gates>
             <gate name="G$1" symbol="U1" x="0" y="0" />
           </gates>

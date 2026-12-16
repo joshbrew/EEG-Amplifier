@@ -426,6 +426,7 @@
               </devices>
             </deviceset>
             <deviceset name="U1" prefix="U" uservalue="yes">
+          <description>Texas Instruments OPA4387PWR | Quad, TSSOP-14, PW | Zero-drift amplifier | https://www.ti.com/lit/ds/symlink/opa4387.pdf</description>
               <gates>
                 <gate name="G$1" symbol="U1" x="0" y="0" />
               </gates>
@@ -786,7 +787,7 @@
       <parts>
         <part name="JP2" library="DUO30" deviceset="JP2" device="" value="SM05B-SRSS-TB" />
         <part name="EP" library="DUO30" deviceset="EP" device="" value="SENSE" />
-        <part name="U1" library="DUO30" deviceset="U1" device="" value="OPA4325IPWR" />
+        <part name="U1" library="DUO30" deviceset="U1" device="" value="OPA4387PWR" />
         <part name="R11" library="DUO30" deviceset="R11" device="" value="68k 0.1%" />
         <part name="R12" library="DUO30" deviceset="R12" device="" value="68k 0.1%" />
         <part name="D1" library="DUO30" deviceset="D1" device="" value="BAV199,215" />

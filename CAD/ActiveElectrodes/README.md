@@ -1,6 +1,6 @@
 # Active EEG and EMG electrodes
 
-One **OPA4325 signal head** amplifies the difference between its input and a buffered reference. The **OPA325 reference** can serve four heads together or two heads in a split pair. The carrier sends four analog outputs to the BLE 6 Node through J6. The ADC and controller are external to this repository.
+One **OPA4387 signal head** amplifies the difference between its input and a buffered reference. The **OPA387 reference** can serve four heads together or two heads in a split pair. The carrier sends four analog outputs to the BLE 6 Node through J6. The ADC and controller are external to this repository.
 
 | Signal head | Selector links |
 |---|---|
@@ -15,6 +15,8 @@ One **OPA4325 signal head** amplifies the difference between its input and a buf
 | **Fixed EMG** · wider bandwidth | [Schematic](FixedEMG/FixedEMG.sch) · [Board](FixedEMG/FixedEMG.brd) | [BOM](FixedEMG/BOM.csv) · [Placement](FixedEMG/Placement.csv) · [Assembly](FixedEMG/Top.png) |
 | **Reference buffer** | [Schematic](Reference/Reference.sch) · [Board](Reference/Reference.brd) | [BOM](Reference/BOM.csv) · [Placement](Reference/Placement.csv) · [Pins](Reference/Pinout.csv) |
 | **Four-channel carrier** | [Schematic](Signals/Signals.sch) · [Board](Signals/Signals.brd) | [BOM](Signals/BOM.csv) · [Placement](Signals/Placement.csv) · [Pins](Signals/Pinout.csv) |
+
+Fit **OPA4387PWR** on the three signal head options. Pin 1 is output A, pin 4 is the positive supply and pin 11 is ground. Fit **OPA387DBVR** on the underside of the reference board. Pin 1 is the output, pin 2 is ground and pin 5 is the positive supply. See [TI pin diagrams, pages 3–4](https://www.ti.com/lit/ds/symlink/opa4387.pdf#page=3). Keep the 100 nF supply bypass at C3 on the signal head and C1 on the reference. The carrier has a separate BOM.
 
 Each folder also includes its EAGLE component library. Match each assembly to its own files. PCB features such as the input land and cuttable copper links require no purchased part.
 

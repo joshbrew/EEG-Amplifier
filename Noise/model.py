@@ -14,6 +14,7 @@ from scipy import signal
 HERE = Path(__file__).resolve().parent
 CAD = HERE.parent / 'CAD' / 'ActiveElectrodes'
 PROFILES = json.loads((HERE/'Profiles.json').read_text())
+HEAD_NOISE = (8.5, 0., 70.)  # nV/sqrt(Hz), flicker coefficient, fA/sqrt(Hz)
 K4T = 4 * 1.380649e-23 * 300
 ADC_RMS = {1000:3.38e-6, 4000:5.35e-6}
 MODES = {'101':'Electrode','001':'Electrode','010':'Electrode',
@@ -27,6 +28,10 @@ def board(name):
     doc=ET.parse(CAD/name/(name+'.brd'))
     nets={(t.get('element'),t.get('pad')):n.get('name') for n in doc.findall('.//signal')
           for t in n.findall('contactref')}
+    if name != 'Signals':
+        expected = 'OPA387DBVR' if name == 'Reference' else 'OPA4387PWR'
+        if doc.find(".//element[@name='U1']").get('value') != expected:
+            raise ValueError(f"Recheck noise coefficients for {name} U1")
     vals={t.get('name'):value(t.get('value')) for t in doc.findall('.//element')
           if re.fullmatch(r'[RC]Z?\d+',t.get('name'))}
     return nets,vals
@@ -106,7 +111,7 @@ def solve(mode,rs,f):
             if k=='R':
                 psd['source' if group=='source' else 'resistors']+=K4T/v*abs(current(x)-current(y))**2
         for group,o,p,m in amps:
-            white,flicker,inoise=(10.,395.,23.) if group=='carrier' else (9.,190.,1.3)
+            white,flicker,inoise=(10.,395.,23.) if group=='carrier' else HEAD_NOISE
             en2=(white**2+flicker**2/freq)*1e-18
             psd[group]+=abs(adj[:,ix[o]])**2*en2+(abs(current(p))**2+abs(current(m))**2)*(inoise*1e-15)**2
         return np.column_stack([abs(gain),*psd.values()])

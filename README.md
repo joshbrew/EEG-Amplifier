@@ -2,14 +2,16 @@
 
 [Board gallery](images/README.md) · [Libraries](CAD/libraries/README.md) · [Schematics and parts](CAD/ActiveElectrodes/README.md) · [Noise analysis](Noise/README.md) · [Original reference PDF](EEG_Active_electrode_design.pdf)
 
-The **OPA4325 active electrode** amplifies one signal against a buffered reference. Three solder links set the analog gain and bandwidth. The same four-channel carrier accepts the adjustable electrode and the smaller fixed-gain versions.
+The **OPA4387 active electrode** amplifies one signal against a buffered reference. Three solder links set the analog gain and bandwidth. The same four-channel carrier accepts the adjustable electrode and the smaller fixed-gain versions.
 
 | [Signal input and amplifier](CAD/ActiveElectrodes/Electrode/Electrode.sch) | [Gain and filter links](CAD/ActiveElectrodes/Electrode/Selectors.csv) |
 |:---:|:---:|
-| ![OPA4325 electrode, sense contact at left and five-pin JST SH connector at right](CAD/ActiveElectrodes/Electrode/Top.png) | ![Reverse of the same electrode showing L, M and H solder links](CAD/ActiveElectrodes/Electrode/Bottom.png) |
+| ![OPA4387 electrode, sense contact at left and five-pin JST SH connector at right](CAD/ActiveElectrodes/Electrode/Top.png) | ![Reverse of the same electrode showing L, M and H solder links](CAD/ActiveElectrodes/Electrode/Bottom.png) |
 | **20.50 × 11.95 mm** · Right-angle JST SH | **101** is the default EEG setting |
 
 [Assembly and wiring guide](CAD/ActiveElectrodes/README.md) · [Schematic](CAD/ActiveElectrodes/Electrode/Electrode.sch) · [PCB](CAD/ActiveElectrodes/Electrode/Electrode.brd) · [BOM](CAD/ActiveElectrodes/Electrode/BOM.csv) · [Placement](CAD/ActiveElectrodes/Electrode/Placement.csv)
+
+**Assembly** — Fit [OPA4387PWR](https://www.ti.com/product/OPA4387/part-details/OPA4387PWR) at U1 on each signal head and [OPA387DBVR](https://www.ti.com/product/OPA387/part-details/OPA387DBVR) at U1 on the reference. The carrier uses its own TLV9064 and TLV9061 buffers.
 
 ## Choose the gain
 
@@ -23,34 +25,49 @@ Read the links in **L, M, H** order. A **1** means connected and a **0** means o
 
 The EEG settings support **1–45 Hz**, **30–50 Hz** and **0.5–100 Hz** analysis on the same hardware. The EMG profile targets **20–450 Hz**. Those bands are selected in software. See the [analog corner frequencies](CAD/ActiveElectrodes/Electrode/Analog.csv) and [jumper settings](CAD/ActiveElectrodes/Electrode/Settings.csv).
 
-## Theoretical noise by band
+## Theoretical input noise
 
-These estimates refer noise back to the two electrode inputs. The model includes the active reference, signal amplifier, carrier and a BLE 6 Node using the ADS131M04 at gain 1. All values are **µV RMS** for ideal zero-ohm sources at 300 K.
+The estimates include the signal head, active reference, four-channel carrier and ADS131M04 at gain 1. Each column gives **nV RMS** referred to the voltage difference between the two contacts at 300 K. The 10 kΩ column includes the thermal noise of a 10 kΩ simulator resistor at each input.
 
-| Profile | Band | Board resistors | Analog total | With ADC estimate |
-|---|---:|---:|---:|---:|
-| EEG · 101 | 1–45 Hz | 0.453 | 0.837 | **0.837** |
-| Gamma · 101 | 30–50 Hz | 0.318 | 0.411 | **0.412** |
-| Wide EEG · 101 | 0.5–100 Hz | 0.678 | 1.066 | **1.066** |
-| EMG · 010 | 20–450 Hz | 1.403 | 1.571 | **1.573** |
+### Recording profiles
 
-The columns are cumulative. **Analog total** includes resistor and op-amp noise. The last column adds an estimate of converter noise. These are theoretical values. Motion, contact impedance and external interference can raise the measured floor.
+| Profile | Links | Frequency | 0 Ω per input | 10 kΩ per input |
+|---|:---:|---:|---:|---:|
+| General EEG | 101 | 1–45 Hz | 473 | **489** |
+| Low gamma | 101 | 30–50 Hz | 332 | **344** |
+| Broadband EEG | 101 | 0.5–100 Hz | 707 | **733** |
+| EMG | 010 | 20–450 Hz | 1,466 | **1,518** |
 
-For **30–50 Hz**, both EEG settings give about **0.41 µV RMS**. Higher gain reduces the ADC contribution but has little effect on the noise generated at the inputs. Use the lower gain when headroom matters.
+![Filtered noise for the four recording profiles with 10 kΩ at each input](Noise/BandNoise.png)
 
-![Filtered input noise for all four analysis bands](Noise/BandNoise.png)
+### EEG analysis bands
 
-[Noise model and assumptions](Noise/README.md) · [All 22 cases, including fixed heads and 10 kΩ sources](Noise/Results.csv) · [Band-pass coefficients](Noise/Profiles.json)
+The table below uses ideal frequency boundaries at setting 101. A real filter also passes some noise outside those boundaries. With 10 kΩ sources, the 30–50 Hz result is **327 nV** with ideal boundaries and **344 nV** with the saved gamma filter. Gamma ranges overlap and should be interpreted separately.
+
+| Band | Frequency | 0 Ω per input | 10 kΩ per input |
+|---|---:|---:|---:|
+| Delta | 0.5–4 Hz | 132 | **137** |
+| Theta | 4–8 Hz | 141 | **146** |
+| Alpha | 8–13 Hz | 158 | **164** |
+| Beta | 13–30 Hz | 291 | **301** |
+| Low gamma | 30–50 Hz | 316 | **327** |
+| Upper gamma | 50–100 Hz | 499 | **516** |
+| Gamma subset | 30–80 Hz | 491 | **509** |
+| Gamma | 30–100 Hz | 573 | **594** |
+
+These estimates describe device and resistor noise under controlled conditions. Electrode contact effects, muscle activity, motion and interference can raise measured noise. The model extrapolates the amplifier’s typical 1 kHz current noise into the EEG band. The predicted values are not guaranteed detection thresholds.
+
+[Model and assumptions](Noise/README.md) · [All 22 filtered cases](Noise/Results.csv) · [EEG bands](Noise/Bands.csv) · [Filter coefficients](Noise/Profiles.json)
 
 ## Input circuit
 
 On the adjustable electrode, **R11 and R12 are 68 kΩ each**. Together they place 136 kΩ in series with the sensing contact. The 47 MΩ bias path sets the DC return. For an ideal low-impedance source, the resistor divider passes about **99.7%** of the input voltage to the first amplifier. Source impedance and input capacitance affect the actual response.
 
-The buffered reference enters the signal head through **R13 and R14 at 470 Ω each**. The separate OPA325 reference board has its own pair of 68 kΩ input resistors. The divider calculation describes signal amplitude only. Resistor noise, amplifier noise and interference must be evaluated separately.
+The buffered reference enters the signal head through **R13 and R14 at 470 Ω each**. The separate OPA387 reference board has its own pair of 68 kΩ input resistors. The divider calculation describes signal amplitude only. Resistor noise, amplifier noise and interference must be evaluated separately.
 
 ## Connect up to four channels
 
-| [OPA325 reference buffer](CAD/ActiveElectrodes/Reference/) | [Four-channel carrier](CAD/ActiveElectrodes/Signals/) |
+| [OPA387 reference buffer](CAD/ActiveElectrodes/Reference/) | [Four-channel carrier](CAD/ActiveElectrodes/Signals/) |
 |:---:|:---:|
 | ![Reference buffer with right-angle JST SH connector](CAD/ActiveElectrodes/Reference/Top.png) | ![Carrier with four signal sockets and two reference sockets](CAD/ActiveElectrodes/Signals/Bottom.png) |
 | One buffer per reference | Four signal inputs and two reference banks |

@@ -13,9 +13,11 @@ These are **theoretical differential input-referred RMS values**, expressed in m
 * **ADC estimate** approximates the converter’s own noise after software filtering. The converter’s actual spectral distribution is unknown.
 * **Combined RMS** combines the analog and converter contributions in quadrature. The CSV retains extra digits for checking calculations. They do not express measurement precision.
 
-For example, the 30–50 Hz profile at setting 101 gives about **0.318 µV** from the board resistors, **0.213 µV** from the head amplifiers, **0.149 µV** from the reference amplifier, **0.005 µV** from the carrier amplifiers and **0.008 µV** from the ADC. The combined estimate is **0.412 µV RMS** with zero-ohm sources. Adding a 10 kΩ resistance at each contact raises it to about **0.420 µV RMS**.
+For the 30–50 Hz recording profile at setting 101 with ideal sources, the board resistors contribute 318 nV RMS, the head amplifiers 73 nV, the reference amplifier 60 nV, the carrier amplifiers 5 nV and the converter 8 nV. The quadrature total is **332 nV RMS**. Adding 10 kΩ in series with each simulator output raises the total to **344 nV RMS**. The chart uses the 10 kΩ case.
 
-The higher EEG gain reduces the input-referred contribution of the carrier and ADC. The input resistors and first amplifier stages still contribute nearly the same noise. More gain also reduces headroom. A band RMS number alone cannot determine whether a particular tone or change in band power will be detectable.
+Increasing the gain from 101 to 001 reduces the input-referred ADC contribution. The input resistors still dominate and higher gain reduces transient headroom.
+
+[EEG bands](Bands.csv) use the [band integration script](bands.py) to integrate the same spectrum between ideal band edges, with no transition bands. The script uses the gain at the listed calibration frequency for each band. The [recording profiles](Results.csv) include the transition regions of the saved digital filters. Both calculations include the converter estimate.
 
 ## Circuit and assumptions
 
@@ -32,7 +34,7 @@ The voltage-noise approximation uses **√(w² + a²/f)** in nV/√Hz, with f ex
 
 | Device | w | a | Input current noise per input | Basis |
 |---|---:|---:|---:|---|
-| OPA4325 and OPA325 | 9 | 190 | 1.3 fA/√Hz | [TI OPAx325](https://www.ti.com/lit/ds/symlink/opa325.pdf), typical voltage-noise density curve and electrical characteristics. The model gives about 61 nV/√Hz at 10 Hz. |
+| OPA4387 and OPA387 | 8.5 | 0 | 70 fA/√Hz | [TI OPAx387, section 6.7](https://www.ti.com/lit/ds/symlink/opa4387.pdf#page=7). Typical voltage density at 1, 10, 100 and 1,000 Hz. Current noise is specified at 1 kHz. |
 | TLV9064 and TLV9061 | 10 | 395 | 23 fA/√Hz | [TI TLV906x](https://www.ti.com/lit/ds/symlink/tlv9064.pdf), approximation to the typical 1 kHz and 10 kHz values. The low-frequency extrapolation is uncertain. |
 
 The model assumes flat current-noise density. The software filter is a single causal pass through the second-order sections in Profiles.json. It integrates over the sampled baseband, including transition regions. A forward-backward filter or different coefficients change the result.
@@ -48,7 +50,12 @@ Use Python 3.11 or newer with NumPy 2 and SciPy. Matplotlib is needed only to re
 ```sh
 python model.py
 python verify.py
+python bands.py
 python plot.py
 ```
 
 The independent check compares the numerical circuit solver with the closed-form signal gain and Johnson-noise transfer functions at 200 frequencies per configuration. It repeats the zero-source calculations on a denser frequency grid. For hardware validation measure the gain of a small differential test tone, terminate both inputs with known source resistances and measure noise using the same bandwidth and filter settings. Report the test fixture, sample rate, settling time and record duration with the result.
+
+## Bench checks
+
+Use an isolated passive simulator only. Check input offsets, overload recovery, idle current and output stability with the intended cable lengths and with each reference bank loaded. Compare shorted and matched 10 kΩ sources. Capture spectra with the radio off and active, and inspect for switching spurs or aliases. The model assumes constant input current noise down to the lowest frequencies and omits zero-drift switching artifacts. For a sensitivity check, doubling the assumed 70 fA/√Hz to 140 fA/√Hz raises the 30–50 Hz estimate with 10 kΩ inputs to about 364 nV RMS. Verify the margin experimentally before making a performance claim.
