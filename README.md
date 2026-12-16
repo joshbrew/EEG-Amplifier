@@ -1,93 +1,151 @@
-# Quad P2 · Compact differential EEG input prototypes
+# EEG amplifiers and active electrodes
 
-**Bench simulator only. Do not connect these boards to a person.** P2 is an engineering study of current limiting and input protection for an active electrode. It has no isolation barrier or medical rating. The amplifier, signal reference, power supply and output share a circuit.
+Choose a board by its connector and the job it needs to do. Each layout includes matching Fusion Electronics / EAGLE schematic and PCB files.
 
-Each of the five boards takes a differential input from two simulator contacts. Each contact passes through **two separate 1 MΩ resistors** before it reaches a diode, bias resistor or amplifier input. The reference contact is a sensing input. The amplifier's buffered midpoint stays inside the circuit.
+| [Adjustable electrode](CAD/ActiveElectrodes/README.md) | [Active reference](CAD/ActiveElectrodes/Reference/) | [Four-channel carrier](CAD/ActiveElectrodes/Signals/) |
+|---|---|---|
+| [![OPA4325 signal head](CAD/ActiveElectrodes/Electrode/Top.png)](CAD/ActiveElectrodes/README.md) | [![OPA325 reference buffer](CAD/ActiveElectrodes/Reference/Top.png)](CAD/ActiveElectrodes/Reference/) | [![Channel and reference sockets](CAD/ActiveElectrodes/Signals/Bottom.png)](CAD/ActiveElectrodes/Signals/) |
+| **Amplify one channel.** Set gain with three solder links. | **Buffer one reference.** Use one for all channels or one per pair. | **Connect four channels.** Routes each signal to an external ADC. |
 
-[Shared reference and system safety](SAFETY.md) · [Parts list](BOM.csv) · [CAD check results](validation/layout-checks.csv) · [Reference model](validation/reference.py)
+## Choose a design
+
+| Design | When to use it | Files |
+|---|---|---|
+| **Selectable EEG / EMG** | One OPA4325 head with two EEG gains and one wider-band EMG setting. | [Assembly and jumper guide](CAD/ActiveElectrodes/README.md) |
+| **Fixed EEG or EMG** | Build smaller signal heads without selector links. Each population has its own BOM and matched CAD. | [EEG](CAD/ActiveElectrodes/FixedEEG/) · [EMG](CAD/ActiveElectrodes/FixedEMG/) |
+| **Five-wire quad amplifiers** | Choose a snap, castellations, lead pads or through-hole parts. JP2 carries the negative signal input on pin 5. | [Five layouts and wiring](CAD/DifferentialAmps/FiveWire/README.md) |
+| **Four-wire quad amplifiers** | Keep the negative input on a separate pad or header. JP2 supplies power and returns a single-ended signal. | [Five layouts](#board-selection) · [BOM](CAD/DifferentialAmps/BOM.csv) · [Placement](CAD/DifferentialAmps/Placement.csv) |
+
+**Before assembly** — Match the folder, filename and connector. The four-wire and five-wire boards share filenames. Use the schematic, board and parts list from the same folder. Historical TL084 filenames in the quad families use **TLV9064IDR** in the reviewed designs.
+
+[Connectivity results](CAD/Connectivity.csv) cover 15 board and schematic pairs. The [older circuit studies](CAD/DifferentialAmps/quadamp/) and [OPA202 layouts](CAD/GainAmps/) remain separate. **Do not build the two OPA202 through-hole layouts as drawn.** Their feedback connects to pin 3, the non-inverting input.
+
+These are research prototypes for evaluation with a signal simulator. No board in this repository has been qualified for connection to a person.
+
+## Four-wire quad amplifier
+
+Quad B amplifies a differential simulator signal and provides a single-ended output centered at **2.5 V**. All five two-layer layouts use the same 5 V circuit. At 10 Hz, the ideal model predicts **981 V/V** of gain, so a 100 µV peak-to-peak input produces about 98 mV peak-to-peak at AOUT.
+
+> **Bench simulator only. Do not connect to a person.** The input pads connect directly to the amplifier inputs. The boards lack qualified patient protection and isolation. See [TI’s EEG front-end evaluation guide](https://www.ti.com/lit/ug/slau443b/slau443b.pdf).
+
+## Schematic
+
+![Quad B schematic showing all four amplifier stages, supply bypass and connector pinouts](images/schematic.PNG)
+
+**Differential input.** R9 and R10 provide DC return paths to REFOUT. R2 sets the first stage’s reference to the same midpoint. The front-end ratios satisfy (R3/R2) × (R4/R1) = 1, giving the nominal transfer function
+
+**VOD = REFOUT + 5.02 × (AIN+ − AIN−)**
+
+**Midpoint.** R5 and R6 divide the 5 V reference feed in half. C4 filters the divider, and amplifier C buffers the resulting 2.5 V midpoint.
+
+**Output.** Amplifier D inverts the signal. C1 blocks DC and C2 limits high-frequency gain. A positive step at AIN+ initially drives AOUT downward. AOUT then returns to the midpoint as long as both input stages remain linear.
 
 ## Board selection
 
-Use the schematic and board from the same row. This is a separate design set. The files retain the original names for compatibility with the repository layout. Use P2 as a matched set. The board outlines and contact locations differ from P1 and Quad B. Recheck carrier fit and snap placement before reusing a fixture.
+Open each schematic and its matching board together in Fusion Electronics or EAGLE. The links below open the source files. The [board images](#board-images) show routing and dimensions.
 
-| Layout | Amplifier | Size in mm | Fusion Electronics / EAGLE |
+| Layout | Amplifier | Size (mm) | CAD files |
 |---|---|---:|---|
-| SOIC · Lead pads | [TLV9064IDR](https://www.ti.com/product/TLV9064) | 22.32 × 11.30 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_TL084.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_TL084.brd) |
-| SOIC · Snap | TLV9064IDR | 30.30 × 11.30 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_MountHole.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_MountHole.brd) |
-| SOIC · Snap and castellations | TLV9064IDR | 28.85 × 11.30 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_MountHole_Castellated.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_MountHole_Castellated.brd) |
-| TSSOP · Lead pads | [OPA4377AIPWR](https://www.ti.com/product/OPA4377) | 22.67 × 10.70 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_OPA4377.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_OPA4377.brd) |
-| PDIP · Axial resistors and SMD diodes | [TLV2374IN](https://www.ti.com/product/TLV2374) | 39.57 × 20.40 | [Schematic](CAD/DifferentialAmps/EEGAmp_Thruhole.sch) · [Board](CAD/DifferentialAmps/EEGAmp_Thruhole.brd) |
+| SOIC-14 · Headers | [TLV9064IDR](https://www.ti.com/product/TLV9064/part-details/TLV9064IDR) | 21.59 × 11.80 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_TL084.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_TL084.brd) |
+| SOIC-14 · Snap | [TLV9064IDR](https://www.ti.com/product/TLV9064/part-details/TLV9064IDR) | 26.00 × 12.08 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_MountHole.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_MountHole.brd) |
+| SOIC-14 · Snap and castellations | [TLV9064IDR](https://www.ti.com/product/TLV9064/part-details/TLV9064IDR) | 24.17 × 11.10 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_MountHole_Castellated.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_MountHole_Castellated.brd) |
+| TSSOP-14 · Headers | [OPA4377AIPWR](https://www.ti.com/product/OPA4377/part-details/OPA4377AIPWR) | 19.30 × 13.60 | [Schematic](CAD/DifferentialAmps/EEGAmp_SMT_OPA4377.sch) · [Board](CAD/DifferentialAmps/EEGAmp_SMT_OPA4377.brd) |
+| PDIP-14 · Through-hole | [TLV2374IN](https://www.ti.com/product/TLV2374/part-details/TLV2374IN) | 29.97 × 22.50 | [Schematic](CAD/DifferentialAmps/EEGAmp_Thruhole.sch) · [Board](CAD/DifferentialAmps/EEGAmp_Thruhole.brd) |
 
-The legacy TL084 filename refers to the SOIC footprint family. Fit **TLV9064IDR**. The PDIP board uses through-hole passives and amplifier with two SOT23 diode packages. A stand-alone fixture can use the SOIC lead-pad version to avoid snap tooling and half-hole processing.
+**Use TLV9064IDR on all three SOIC boards**, including the files named `EEGAmp_SMT_TL084`. The [TL084](https://www.ti.com/product/TL084) and [TL084B](https://www.ti.com/product/TL084B) require at least 7 V. Use the embedded footprints and verify the package suffix and pin 1 before assembly.
 
-## Mechanical and assembly notes
+## Connections
 
-The TSSOP board uses the least rectangular area at 242.6 mm². The SOIC lead board is 0.35 mm shorter. The smallest snap version uses castellations. A standard plated-hole snap board adds 1.45 mm of length.
+**Connect both JP2.1 and JP2.2 to the same regulated +5 V bench supply.** JP2.2 feeds the divider. Supplying 2.5 V there would put REFOUT at 1.25 V.
 
-Both PCB faces need clearance. On SMD boards the amplifier and current limiters face up. D1, D2, R5–R10 and C1–C4 are on the back. The PDIP layout puts D1 and D2 on the back between the amplifier pin rows. Allow for underside components, stencil and assembly access, lead trimming and an insulating enclosure. Price two-sided assembly before ordering. The illustrations show the bottom looking directly at the underside.
-
-The snap center is 4.75 mm from the left and 6.25 mm from the lower edge in the top view. On the castellated version EN sits 7.10 mm from the left on the lower edge. The four JP2 half-holes are on the right edge at 2.54 mm pitch. Use an appropriate carrier cutout or supported mounting arrangement to avoid underside component interference. Verify dimensions in the CAD before making a carrier.
-
-## Common schematic
-
-![P2 electrical diagram including the current limiting resistors, rail steering diodes, four amplifier stages and connector assignments](images/schematic.PNG)
-
-### Simulator and host connections
-
-| Contact | Function | Connection |
+| Contact | Mark | Connection |
 |---|---|---|
-| EP or H1 · + | SIG_P | Simulator sense input through R11 and R12 |
-| EN · − | SIG_N | Simulator reference input through R13 and R14 |
-| JP2.1 · 5 | VDD | Regulated +5 V bench supply |
-| JP2.2 · R | VREF | Same +5 V supply for the divider |
-| JP2.3 · G | GND | Host circuit return |
-| JP2.4 · O | AOUT | Analog output centered at 2.5 V nominal |
+| JP2.1 | 5 | VDD, +5 V |
+| JP2.2 | R | VREF, divider feed at +5 V |
+| JP2.3 | G | Ground |
+| JP2.4 | O | AOUT, centered at 2.5 V. Check ADC input range before connection |
+| JP3.1 or JP1.1 | M | REFOUT, buffered midpoint. The snap variants expose a separate M contact |
+| JP3.2 or JP1.2 | + | AIN+, or the H1 snap ring |
+| JP3.3 or JP1.3 | − | AIN−, or the separate minus contact |
 
-**The R marking means divider power.** Never use it as the electrode reference. Keep JP2 internal to the fixture. EP and EN are individual 1 mm drilled solder pads on 5.08 mm centers on the SMD lead versions and 8 mm centers on the PDIP version. Snap versions use H1 in place of EP. H1 has a 4.1 mm bore and an 8 mm land. EN remains a separate 1 mm contact. Cover all circuitry and hardware except the intended simulator contacts.
+The SMD header boards use JP3. The through-hole board uses JP1. On the snap boards, H1 carries AIN+ and the two separate contacts carry AIN− and REFOUT. Each board drives its own REFOUT. Keep this output lightly loaded and never tie it to ground or to another board’s REFOUT.
 
-External input conditioning for a simulator belongs in series with EP/H1 and EN. There are no taps around the limiting resistors. External power and data isolation belongs at the host boundary and must cover every conductive path. See [the system review](SAFETY.md) before selecting an interface or sharing a reference.
+## Component values
 
-### Input network
+| References | Nominal | Selection |
+|---|---:|---|
+| R1, R3 | 1.00 kΩ | Match the four front-end resistors to 0.1% or better and check ratio tracking |
+| R2, R4 | 4.02 kΩ | Same matching requirement |
+| R5, R6 | 10 kΩ | Matched 0.1% divider |
+| R7 | 22 kΩ | 1% |
+| R8 | 4.42 MΩ | 1%. Keep the summing node clean and dry |
+| R9, R10 | 10 MΩ | Matched input bias returns, 1% or better |
+| C1 | 10 µF | Nonpolar, low leakage. Check effective capacitance and microphonics |
+| C2 | 820 pF | C0G/NP0, 5% or better |
+| C3 | 100 nF | X7R supply bypass. Add bulk decoupling at the fixture |
+| C4 | 1 µF | X5R or X7R. Check effective capacitance at 2.5 V |
 
-- R11–R14 each use 1 MΩ. Keep the four parts physically separate. Match the two paths and verify resistance after environmental stress. Use the 1206 patterns on the SMD boards or 7.62 mm pitch axial patterns on the PDIP board. Final manufacturer part numbers and pulse ratings remain open.
-- D1 and D2 use [Nexperia BAV199](https://assets.nexperia.com/documents/data-sheet/BAV199.pdf). Pin 1 connects to GND, pin 2 to VDD and pin 3 to the corresponding amplifier input. The white dot marks pin 1. The diodes can steer excess input current into the rails. Their forward drop may allow internal amplifier clamps to conduct first. Verify powered and unpowered behavior, reverse leakage, rail injection and overload recovery.
-- R9 and R10 return the two inputs to the internal midpoint through 10 MΩ each. With negligible source impedance the input attenuation is 10/12. The nominal linear response is VOD = REFOUT + 5.02 × (AIN+ − AIN−). The final amplifier inverts and AC couples this signal. C1 comes after the input amplifiers, so DC offsets can still saturate those stages.
-- The ground polygons start on the amplifier side of the limiters. Neither a ground plane nor a bypass capacitor spans the raw contacts and the amplifier. Keep the underside of the contact and resistor region free of conductive mounting hardware, carrier copper and contamination.
+SMD resistors and C2–C4 are 0402. C1 is 0603. Use at least 10 V rated capacitors where practical. The through-hole board takes compact axial resistors on a 5.08 mm pitch and radial capacitors on a 2.54 mm pitch. Check the 5 × 2.5 mm capacitor body envelope, including the nonpolar C1, and the lead diameters against the actual parts before ordering.
 
-### Assembly and model
+## Frequency response and noise
 
-The [parts list](BOM.csv) covers every fitted location and PCB contact. It is a design BOM, pending sourcing and qualification. In the SMD core R1–R10 and C2–C4 use 0402, with a 0603 footprint for C1. For the PDIP core check the 5.08 mm pitch axial parts and 2.54 mm radial capacitor pitch. Check the nonpolar 10 µF capacitor's effective capacitance, leakage, vibration sensitivity and fit. Check bottom component orientation against the land pattern and verify bypass performance with the actual host and cable.
+The nominal gain factor is 5.02 × 4.42 MΩ / 22 kΩ, or about 1,009 V/V. R7 and C1 set the high-pass pole at 0.723 Hz. R8 and C2 set the low-pass pole at 43.91 Hz. Both poles affect the gain at 10 Hz.
 
-![Modeled differential gain and resistor noise](images/noisecalc.PNG)
+![Modeled differential gain and thermal noise from the resistors and two simulated source impedances](images/noisecalc.PNG)
 
-At 10 Hz the ideal gain magnitude is **817.35 V/V**. A 100 µV peak-to-peak differential stimulus centered on 2.5 V produces about 81.7 mV peak-to-peak at AOUT. The nominal poles are 0.723 Hz and 43.91 Hz. The response at 60 Hz is still about 496 V/V. Check headroom, mains pickup and ADC anti-alias filtering in the full signal chain.
+The noise estimate covers resistor thermal noise over 1–40 Hz at 300 K. Amplifier noise, electrode effects, interference and ADC noise require separate measurements.
 
-The model used the netlist of each board with ideal amplifiers, stiff rails and nonconducting diodes. The noise calculation uses two 10 kΩ sources, integrates resistor thermal noise from 1 to 40 Hz at 300 K, then divides output RMS by the nominal 10 Hz gain. The **1.62 µV RMS** estimate excludes real amplifier and diode noise, contact effects, interference and ADC noise. Measure the actual noise floor with a simulator.
+- **Mains interference.** The filter passes substantial 50 and 60 Hz energy. Check for saturation before digitization and select anti-alias filtering for the ADC sample rate.
+- **DC offset.** C1 follows the first two amplifiers. Reserving 0.25 V at each supply rail gives an ideal VOD limit of about ±448 mV of differential DC. Check the first amplifier’s output and both input common-mode ranges separately.
+- **Common-mode rejection.** Independent 0.1% resistor tolerances can shift the ratio product by about 0.4%, limiting worst-case rejection from resistor mismatch alone to roughly 62 dB. Test with both balanced and unbalanced source impedances.
+- **Output headroom.** At 10 Hz, ±2.25 V of output swing corresponds to about ±2.29 mV peak differential input in the ideal model.
 
-## Routing views
+## Simulator checkout
 
-Each image shows the corresponding side’s routed traces and components with ground fills hidden. Reference overlays are assembly aids. The silkscreen uses a smaller selection of labels. The schematic above is a common circuit drawing checked against all five netlists. Open the source files for the editable sheets.
+1. Inspect the board for shorts and verify IC orientation. Leave the ADC disconnected. Apply current-limited 5 V power and verify +5 V at pin 4 and ground at pin 11.
+2. Drive both inputs from a common 2.5 V simulator through equal 10 kΩ resistors. After settling, check for approximately 2.5 V at pins 1, 7, 8 and 14. Stop if an output oscillates or sits at a rail.
+3. Apply a 100 µV peak-to-peak differential sine wave at 10 Hz. Expect about 0.50 mV peak-to-peak at pin 7 and 98 mV peak-to-peak with inverted polarity at pin 14.
+4. Sweep 0.5, 1, 5, 10, 20, 40, 50, 60 and 100 Hz. Check overload recovery, supply current and stability with the intended cable and ADC load.
+5. Drive both inputs with the same tone. Measure common-mode rejection, then repeat with unequal source impedances. Record the noise bandwidth, fixture grounding and measured gain with each noise result.
 
-### SOIC · Lead pads
-![SOIC lead layout](images/ampsmt.PNG)
+## Board images
 
-### SOIC · Snap
-![SOIC snap layout](images/ampsmtmounthole.PNG)
+These top views show the routed boards with ground pours hidden. Red traces run on the top layer and blue traces run on the bottom. The reference labels identify components for assembly. The physical boards carry a pin-one dot on the front and a connector key on the back.
 
-### SOIC · Snap and castellations
-![SOIC castellated snap layout](images/ampsmtmountholecast.PNG)
+### SOIC-14 · Headers
 
-### TSSOP · Lead pads
-![TSSOP layout](images/ampsmtOPA4377.PNG)
+![SOIC-14 · Headers, TLV9064IDR, 21.59 × 11.80 mm](images/ampsmt.PNG)
 
-### PDIP · Axial and SMD
-![PDIP layout](images/ampthroughole.PNG)
+### SOIC-14 · Snap
 
-## CAD review
+![SOIC-14 · Snap, TLV9064IDR, 26.00 × 12.08 mm](images/ampsmtmounthole.PNG)
 
-The five P2 layouts preserve all P1 pin-to-net assignments, package names and nominal values. The [local checks](validation/layout-checks.csv) compared schematic pin assignments to all 62 pads per board, checked connected copper on 18 nets without relying on fills, and checked input topology and nominal different-net spacing. The raw-to-core column measures unfilled copper from SIG_P or SIG_N to the nearest net other than the four raw and intermediate nets. The SMD clearance by this measure is 7.30 mm. The PDIP layout folds the axial chains into two corners and measures 9.59 mm, down from P1’s 16.34 mm. This geometric measurement gives no credit for medical insulation, creepage or component ratings.
+### SOIC-14 · Snap and castellations
 
-Before making bench coupons, run native Fusion ERC and DRC, refill both polygons, verify the land patterns, inspect mechanical tolerances and review mask, paste, drill and copper exports. The smallest trace is 0.16 mm. Vias use 0.20 mm drills and 0.50 mm lands. For the castellated layout confirm [PCBWay half-hole processing](https://www.pcbway.com/helpcenter/drill_hole_or_via_issues/Requirement_about_castellated_holes.html) for EN and the four JP2 contacts. The intentional edge intersections need review. Check the snap skirt and strain relief on a mechanical coupon.
+![SOIC-14 · Snap and castellations, TLV9064IDR, 24.17 × 11.10 mm](images/ampsmtmountholecast.PNG)
 
-Based on the EEG amplifier drawings by Josh Brewster and the active electrode design reference by Abishek Parikh. P2 is a modified bench design. See [LICENSE](LICENSE).
+### TSSOP-14 · Headers
 
+![TSSOP-14 · Headers, OPA4377AIPWR, 19.30 × 13.60 mm](images/ampsmtOPA4377.PNG)
+
+### PDIP-14 · Through-hole
+
+![PDIP-14 · Through-hole, TLV2374IN, 29.97 × 22.50 mm](images/ampthroughole.PNG)
+
+## Mechanical fit and fabrication
+
+**Snap connection.** H1 is a 4.1 mm plated hole with an 8 mm land on AIN+. Check bore diameter, skirt clearance and retention on a coupon. Keep grounded hardware clear of the ring. The standard snap board uses 1.2 mm plated holes for AIN− and REFOUT.
+
+**Castellated connection.** Specify [plated half-hole processing](https://www.pcbway.com/helpcenter/drill_hole_or_via_issues/Requirement_about_castellated_holes.html) for the two 1.2 mm signal contacts and all four 1.02 mm JP2 contacts. H1 remains a complete hole. Verify the six half-holes against the host board before panelization.
+
+**Fabrication checks.** The boards use traces at least 0.16 mm wide, 0.20 mm via drills and 0.50 mm via lands. The PDIP row pitch is 7.62 mm. Verify mating dimensions against the CAD, refill both GND pours, inspect return paths and run ERC and DRC in Fusion. Review the half-hole intersections and final Gerber, mask, paste, drill and assembly files with the fabricator.
+
+All five designs passed local schematic-to-pad mapping, polarity, routed continuity and nominal spacing checks. Hardware performance and production fit still require validation.
+
+## References
+
+EAGLE drawings by Josh Brewster. [Active electrode design reference](EEG_Active_electrode_design.pdf) by Abishek Parikh. See [LICENSE](LICENSE).
+
+Additional resources include the [differential amplifier parts list](https://docs.google.com/spreadsheets/d/1rzFOKtwm5F1gYTblCt51H4664hxHK5iFGmpR6K0Omsg/edit?usp=sharing) and [gain stage parts list](https://docs.google.com/spreadsheets/d/1fu1xdZPcOAWwaKk6sFUOHw02OROvW1wCZvjth2xU8xA/edit?usp=sharing). Use the [component values](#component-values) above for Quad B.
+
+The [circuit studies](CAD/DifferentialAmps/quadamp/) and [single-amplifier layouts](CAD/GainAmps/) are separate designs. **Do not build the two through-hole OPA202 layouts as drawn.** Their feedback connects to the non-inverting input on pin 3. See [TI’s OPA202 pinout](https://www.ti.com/product/OPA202).

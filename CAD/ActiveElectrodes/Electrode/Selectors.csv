@@ -1,0 +1,4 @@
+﻿Ref,Silk,Factory,Side,X mm,Y mm,Axis,Before closing,Destination
+SJ1,L,closed,Bottom,16.18,8.33,horizontal,BR1,AOUT
+SJ2,M,open,Bottom,16.18,9.93,horizontal,BR2,AOUT
+SJ3,H,closed,Bottom,13.32,3.29,horizontal,BR3,ACNODE

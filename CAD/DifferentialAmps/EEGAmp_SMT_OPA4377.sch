@@ -5375,110 +5375,6 @@ Source: &lt;a href="http://www.ti.com/lit/ds/symlink/opa4377.pdf"&gt; Datasheet 
             </deviceset>
           </devicesets>
         </library>
-        <library name="P1_INPUT">
-          <packages>
-            <package name="RL1206">
-              <text x="0" y="0" size="0.6" align="center" layer="25">&gt;NAME</text>
-              <wire x1="-1.6" y1="0.8" x2="1.6" y2="0.8" width="0.1" layer="51" />
-              <wire x1="1.6" y1="0.8" x2="1.6" y2="-0.8" width="0.1" layer="51" />
-              <wire x1="1.6" y1="-0.8" x2="-1.6" y2="-0.8" width="0.1" layer="51" />
-              <wire x1="-1.6" y1="-0.8" x2="-1.6" y2="0.8" width="0.1" layer="51" />
-              <smd name="1" x="-1.45" y="0" dx="1.2" dy="1.8" layer="1" />
-              <smd name="2" x="1.45" y="0" dx="1.2" dy="1.8" layer="1" />
-            </package>
-            <package name="LEAD">
-              <text x="0" y="0" size="0.6" align="center" layer="25">&gt;NAME</text>
-              <pad name="1" x="0" y="0" drill="1" diameter="2" />
-            </package>
-            <package name="DUAL23">
-              <text x="0" y="0" size="0.6" align="center" layer="25">&gt;NAME</text>
-              <wire x1="-0.68" y1="1.5" x2="0.68" y2="1.5" width="0.1" layer="51" />
-              <wire x1="0.68" y1="1.5" x2="0.68" y2="-1.5" width="0.1" layer="51" />
-              <wire x1="0.68" y1="-1.5" x2="-0.68" y2="-1.5" width="0.1" layer="51" />
-              <wire x1="-0.68" y1="-1.5" x2="-0.68" y2="1.5" width="0.1" layer="51" />
-              <smd name="1" x="1.05" y="-0.95" dx="1.1" dy="0.85" layer="1" />
-              <smd name="2" x="1.05" y="0.95" dx="1.1" dy="0.85" layer="1" />
-              <smd name="3" x="-1.05" y="0" dx="1.1" dy="0.85" layer="1" />
-            </package>
-          </packages>
-          <symbols>
-            <symbol name="LIMIT">
-              <pin name="1" x="-5.08" y="0" rot="R0" direction="pas" length="short" visible="off" />
-              <pin name="2" x="5.08" y="0" rot="R180" direction="pas" length="short" visible="off" />
-              <text x="-2.54" y="2.0" layer="95" size="1.4">&gt;NAME</text>
-              <text x="-2.54" y="-3.5" layer="96" size="1.4">&gt;VALUE</text>
-              <wire x1="-2.54" y1="1" x2="2.54" y2="1" width="0.22" layer="94" />
-              <wire x1="2.54" y1="1" x2="2.54" y2="-1" width="0.22" layer="94" />
-              <wire x1="2.54" y1="-1" x2="-2.54" y2="-1" width="0.22" layer="94" />
-              <wire x1="-2.54" y1="-1" x2="-2.54" y2="1" width="0.22" layer="94" />
-            </symbol>
-            <symbol name="LEAD">
-              <pin name="1" x="3.81" y="0" rot="R180" direction="pas" length="short" visible="off" />
-              <text x="-2.54" y="2.0" layer="95" size="1.4">&gt;NAME</text>
-              <text x="-2.54" y="-3.5" layer="96" size="1.4">&gt;VALUE</text>
-              <circle x="0" y="0" radius="1.27" width="0.25" layer="94" />
-            </symbol>
-            <symbol name="STEER">
-              <pin name="1" x="0" y="-7.62" rot="R90" direction="pas" length="short" visible="off" />
-              <pin name="2" x="0" y="7.62" rot="R270" direction="pas" length="short" visible="off" />
-              <pin name="3" x="-5.08" y="0" rot="R0" direction="pas" length="short" visible="off" />
-              <text x="2.54" y="2.0" layer="95" size="1.4">&gt;NAME</text>
-              <text x="2.54" y="-3.5" layer="96" size="1.4">&gt;VALUE</text>
-              <wire x1="-2.54" y1="0" x2="0" y2="0" width="0.22" layer="94" />
-              <wire x1="0" y1="-5.08" x2="0" y2="5.08" width="0.22" layer="94" />
-              <wire x1="-1.27" y1="-3.74" x2="0" y2="-1.34" width="0.22" layer="94" />
-              <wire x1="0" y1="-1.34" x2="1.27" y2="-3.74" width="0.22" layer="94" />
-              <wire x1="1.27" y1="-3.74" x2="-1.27" y2="-3.74" width="0.22" layer="94" />
-              <wire x1="-1.27" y1="-1.34" x2="1.27" y2="-1.34" width="0.22" layer="94" />
-              <wire x1="-1.27" y1="1.34" x2="0" y2="3.74" width="0.22" layer="94" />
-              <wire x1="0" y1="3.74" x2="1.27" y2="1.34" width="0.22" layer="94" />
-              <wire x1="1.27" y1="1.34" x2="-1.27" y2="1.34" width="0.22" layer="94" />
-              <wire x1="-1.27" y1="3.74" x2="1.27" y2="3.74" width="0.22" layer="94" />
-              <circle x="0" y="0" radius="0.2" width="0.35" layer="94" />
-            </symbol>
-          </symbols>
-          <devicesets>
-            <deviceset name="LIMIT" prefix="R" uservalue="yes">
-              <gates>
-                <gate name="G$1" symbol="LIMIT" x="0" y="0" />
-              </gates>
-              <devices>
-                <device name="" package="RL1206">
-                  <connects>
-                    <connect gate="G$1" pin="1" pad="1" />
-                    <connect gate="G$1" pin="2" pad="2" />
-                  </connects>
-                </device>
-              </devices>
-            </deviceset>
-            <deviceset name="LEAD" prefix="E" uservalue="yes">
-              <gates>
-                <gate name="G$1" symbol="LEAD" x="0" y="0" />
-              </gates>
-              <devices>
-                <device name="" package="LEAD">
-                  <connects>
-                    <connect gate="G$1" pin="1" pad="1" />
-                  </connects>
-                </device>
-              </devices>
-            </deviceset>
-            <deviceset name="STEER" prefix="D" uservalue="yes">
-              <gates>
-                <gate name="G$1" symbol="STEER" x="0" y="0" />
-              </gates>
-              <devices>
-                <device name="" package="DUAL23">
-                  <connects>
-                    <connect gate="G$1" pin="1" pad="1" />
-                    <connect gate="G$1" pin="2" pad="2" />
-                    <connect gate="G$1" pin="3" pad="3" />
-                  </connects>
-                </device>
-              </devices>
-            </deviceset>
-          </devicesets>
-        </library>
       </libraries>
       <attributes>
 </attributes>
@@ -5501,20 +5397,13 @@ Source: &lt;a href="http://www.ti.com/lit/ds/symlink/opa4377.pdf"&gt; Datasheet 
         <part name="C2" library="EQ_rcl" deviceset="C-US" device="C0402" value="820p" />
         <part name="SUPPLY4" library="supply2" deviceset="GND" device="" />
         <part name="JP2" library="EQ_pinhead" deviceset="PINHD-1X4" device="" />
+        <part name="JP3" library="EQ_pinhead" deviceset="PINHD-1X3" device="" />
         <part name="C4" library="EQ_rcl" deviceset="C-US" device="C0402" value="1u" />
         <part name="IC1" library="OPA4377AIPWR" deviceset="OPA4377AIPWR" device="" />
         <part name="SUPPLY3" library="supply2" deviceset="GND" device="" />
         <part name="C3" library="EQ_rcl" deviceset="C-US" device="C0402" value="100n" />
         <part name="R9" library="EQ_rcl" deviceset="R-US_" device="R0402" value="10M" />
         <part name="R10" library="EQ_rcl" deviceset="R-US_" device="R0402" value="10M" />
-        <part name="EP" library="P1_INPUT" deviceset="LEAD" device="" value="SENSE" />
-        <part name="R11" library="P1_INPUT" deviceset="LIMIT" device="" value="1M" />
-        <part name="R12" library="P1_INPUT" deviceset="LIMIT" device="" value="1M" />
-        <part name="D1" library="P1_INPUT" deviceset="STEER" device="" value="BAV199" />
-        <part name="EN" library="P1_INPUT" deviceset="LEAD" device="" value="REF IN" />
-        <part name="R13" library="P1_INPUT" deviceset="LIMIT" device="" value="1M" />
-        <part name="R14" library="P1_INPUT" deviceset="LIMIT" device="" value="1M" />
-        <part name="D2" library="P1_INPUT" deviceset="STEER" device="" value="BAV199" />
       </parts>
       <sheets>
         <sheet>
@@ -5541,14 +5430,8 @@ REFOUT = 2.5 V</text>
             <text x="195.58" y="22.86" size="1.778" layer="97">JP2.1 and JP2.2 to +5 V
 JP2.3 GND / JP2.4 AOUT
 Simulator only</text>
-            <text x="12.7" y="127" layer="97" size="2.45">QUAD  /  P2     OPA4377AIPWR     5 V     BENCH SIMULATOR ONLY</text>
-            <text x="12.7" y="120" layer="97" size="1.75">REFOUT is internal only.  EN is a passive negative input.  Never tie EN to supply or ground.</text>
-            <text x="12.7" y="192" layer="97" size="2.1">P2   /   SIMULATOR INPUTS     +     NO HUMAN CONNECTION</text>
-            <text x="113" y="177" layer="97" size="1.55">Two separate 1M resistors per lead.</text>
-            <text x="113" y="171" layer="97" size="1.55">D1 and D2 are rail steering diodes.</text>
-            <text x="113" y="165" layer="97" size="1.55">Pin 1 GND   /   Pin 2 VDD   /   Pin 3 input</text>
-            <text x="113" y="149" layer="97" size="1.55">No isolation on this board.</text>
-            <text x="113" y="143" layer="97" size="1.55">A common EN sums branch currents.</text>
+            <text x="12.7" y="127" layer="97" size="2.45">QUAD  /  B     OPA4377AIPWR     5 V     BENCH SIMULATOR ONLY</text>
+            <text x="12.7" y="120" layer="97" size="1.75">AOUT inverts AIN+ minus AIN-.  REFOUT is a bias output.  Use only one source per reference bus.</text>
           </plain>
           <instances>
             <instance part="R1" gate="G$1" x="88.9" y="93.98" smashed="yes">
@@ -5598,6 +5481,10 @@ Simulator only</text>
               <attribute name="NAME" x="207.01" y="18.415" size="1.778" layer="95" />
               <attribute name="VALUE" x="207.01" y="2.54" size="1.778" layer="96" />
             </instance>
+            <instance part="JP3" gate="A" x="142.24" y="12.7" smashed="yes" rot="R180">
+              <attribute name="NAME" x="148.59" y="6.985" size="1.778" layer="95" rot="R180" />
+              <attribute name="VALUE" x="148.59" y="20.32" size="1.778" layer="96" rot="R180" />
+            </instance>
             <instance part="C4" gate="G$1" x="80" y="46" smashed="yes" rot="R90">
               <attribute name="NAME" x="76.5" y="47.53" size="1.5" layer="95" />
               <attribute name="VALUE" x="76.5" y="42.45" size="1.5" layer="96" />
@@ -5621,14 +5508,6 @@ Simulator only</text>
               <attribute name="NAME" x="108.26" y="68.84" size="1.5" layer="95" />
               <attribute name="VALUE" x="108.26" y="63.76" size="1.5" layer="96" />
             </instance>
-            <instance part="EP" gate="G$1" x="12.7" y="175.26" />
-            <instance part="R11" gate="G$1" x="35.56" y="175.26" />
-            <instance part="R12" gate="G$1" x="53.34" y="175.26" />
-            <instance part="D1" gate="G$1" x="99.06" y="175.26" />
-            <instance part="EN" gate="G$1" x="12.7" y="144.78" />
-            <instance part="R13" gate="G$1" x="35.56" y="144.78" />
-            <instance part="R14" gate="G$1" x="53.34" y="144.78" />
-            <instance part="D2" gate="G$1" x="99.06" y="144.78" />
           </instances>
           <busses>
 </busses>
@@ -5659,16 +5538,6 @@ Simulator only</text>
                 <wire x1="85.08" y1="46" x2="89.08" y2="46" width="0.1524" layer="91" />
                 <label x="89.08" y="46" size="1.52" layer="95" rot="R0" />
               </segment>
-              <segment>
-                <pinref part="D1" gate="G$1" pin="1" />
-                <wire x1="99.06" y1="167.64" x2="99.06" y2="165.1" width="0.1524" layer="91" />
-                <label x="99.06" y="165.1" size="1.42" layer="95" />
-              </segment>
-              <segment>
-                <pinref part="D2" gate="G$1" pin="1" />
-                <wire x1="99.06" y1="137.16" x2="99.06" y2="134.62" width="0.1524" layer="91" />
-                <label x="99.06" y="134.62" size="1.42" layer="95" />
-              </segment>
             </net>
             <net name="N$9" class="0">
               <segment>
@@ -5679,6 +5548,11 @@ Simulator only</text>
             </net>
             <net name="AIN-" class="0">
               <segment>
+                <wire x1="144.78" y1="15.24" x2="152.4" y2="15.24" width="0.1524" layer="91" />
+                <label x="152.4" y="15.24" size="1.778" layer="95" />
+                <pinref part="JP3" gate="A" pin="3" />
+              </segment>
+              <segment>
                 <wire x1="157.48" y1="68.58" x2="152.4" y2="68.58" width="0.1524" layer="91" />
                 <label x="147.32" y="68.58" size="1.778" layer="95" />
                 <pinref part="IC1" gate="G$1" pin="+INA" />
@@ -5687,13 +5561,6 @@ Simulator only</text>
                 <pinref part="R9" gate="G$1" pin="1" />
                 <wire x1="106.68" y1="76.2" x2="102.87" y2="76.2" width="0.1524" layer="91" />
                 <label x="102.87" y="76.2" size="1.52" layer="95" rot="R180" />
-              </segment>
-              <segment>
-                <pinref part="R14" gate="G$1" pin="2" />
-                <pinref part="D2" gate="G$1" pin="3" />
-                <wire x1="58.42" y1="144.78" x2="76.2" y2="144.78" width="0.1524" layer="91" />
-                <wire x1="76.2" y1="144.78" x2="93.98" y2="144.78" width="0.1524" layer="91" />
-                <label x="76.2" y="144.78" size="1.55" layer="95" />
               </segment>
             </net>
             <net name="VREF" class="0">
@@ -5710,6 +5577,11 @@ Simulator only</text>
             </net>
             <net name="AIN+" class="0">
               <segment>
+                <wire x1="144.78" y1="12.7" x2="152.4" y2="12.7" width="0.1524" layer="91" />
+                <label x="152.4" y="12.7" size="1.778" layer="95" />
+                <pinref part="JP3" gate="A" pin="2" />
+              </segment>
+              <segment>
                 <wire x1="157.48" y1="63.5" x2="152.4" y2="63.5" width="0.1524" layer="91" />
                 <label x="147.32" y="63.5" size="1.778" layer="95" />
                 <pinref part="IC1" gate="G$1" pin="+IN_B" />
@@ -5718,13 +5590,6 @@ Simulator only</text>
                 <pinref part="R10" gate="G$1" pin="1" />
                 <wire x1="106.68" y1="67.31" x2="102.87" y2="67.31" width="0.1524" layer="91" />
                 <label x="102.87" y="67.31" size="1.52" layer="95" rot="R180" />
-              </segment>
-              <segment>
-                <pinref part="R12" gate="G$1" pin="2" />
-                <pinref part="D1" gate="G$1" pin="3" />
-                <wire x1="58.42" y1="175.26" x2="76.2" y2="175.26" width="0.1524" layer="91" />
-                <wire x1="76.2" y1="175.26" x2="93.98" y2="175.26" width="0.1524" layer="91" />
-                <label x="76.2" y="175.26" size="1.55" layer="95" />
               </segment>
             </net>
             <net name="2IN-" class="0">
@@ -5846,16 +5711,6 @@ Simulator only</text>
                 <pinref part="C3" gate="G$1" pin="2" />
                 <wire x1="142.24" y1="63.5" x2="142.24" y2="66.04" width="0.1524" layer="91" />
               </segment>
-              <segment>
-                <pinref part="D1" gate="G$1" pin="2" />
-                <wire x1="99.06" y1="182.88" x2="99.06" y2="185.42" width="0.1524" layer="91" />
-                <label x="99.06" y="185.42" size="1.42" layer="95" />
-              </segment>
-              <segment>
-                <pinref part="D2" gate="G$1" pin="2" />
-                <wire x1="99.06" y1="152.4" x2="99.06" y2="154.94" width="0.1524" layer="91" />
-                <label x="99.06" y="154.94" size="1.42" layer="95" />
-              </segment>
             </net>
             <net name="1IN-" class="0">
               <segment>
@@ -5897,6 +5752,11 @@ Simulator only</text>
             </net>
             <net name="REFOUT" class="0">
               <segment>
+                <pinref part="JP3" gate="A" pin="1" />
+                <wire x1="144.78" y1="10.16" x2="152.4" y2="10.16" width="0.1524" layer="91" />
+                <label x="152.4" y="10.16" size="1.778" layer="95" />
+              </segment>
+              <segment>
                 <wire x1="187.96" y1="60.96" x2="193.04" y2="60.96" width="0.1524" layer="91" />
                 <label x="200.66" y="60.96" size="1.778" layer="95" rot="R180" />
                 <pinref part="IC1" gate="G$1" pin="-IN_C" />
@@ -5925,34 +5785,6 @@ Simulator only</text>
                 <pinref part="R10" gate="G$1" pin="2" />
                 <wire x1="116.84" y1="67.31" x2="120.65" y2="67.31" width="0.1524" layer="91" />
                 <label x="120.65" y="67.31" size="1.52" layer="95" rot="R0" />
-              </segment>
-            </net>
-            <net name="SIG_P" class="0">
-              <segment>
-                <pinref part="EP" gate="G$1" pin="1" />
-                <pinref part="R11" gate="G$1" pin="1" />
-                <wire x1="16.51" y1="175.26" x2="30.48" y2="175.26" width="0.1524" layer="91" />
-              </segment>
-            </net>
-            <net name="MID_P" class="0">
-              <segment>
-                <pinref part="R11" gate="G$1" pin="2" />
-                <pinref part="R12" gate="G$1" pin="1" />
-                <wire x1="40.64" y1="175.26" x2="48.26" y2="175.26" width="0.1524" layer="91" />
-              </segment>
-            </net>
-            <net name="SIG_N" class="0">
-              <segment>
-                <pinref part="EN" gate="G$1" pin="1" />
-                <pinref part="R13" gate="G$1" pin="1" />
-                <wire x1="16.51" y1="144.78" x2="30.48" y2="144.78" width="0.1524" layer="91" />
-              </segment>
-            </net>
-            <net name="MID_N" class="0">
-              <segment>
-                <pinref part="R13" gate="G$1" pin="2" />
-                <pinref part="R14" gate="G$1" pin="1" />
-                <wire x1="40.64" y1="144.78" x2="48.26" y2="144.78" width="0.1524" layer="91" />
               </segment>
             </net>
           </nets>

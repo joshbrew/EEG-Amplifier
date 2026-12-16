@@ -1,0 +1,10 @@
+﻿Mark,Side,X mm,Y mm,Offset from target mm
+DSP EEG 1-45 30-50 0.5-100,Top,10.25,10.35,0.0
+L,Bottom,16.18,7.28,1.05
+M,Bottom,16.18,10.98,1.05
+H,Bottom,11.97,3.29,1.35
+DSP EMG 20-450,Bottom,6.4,10.51,0.0
+LMH / 1 ON,Bottom,6.4,9.1,0.1
+EEG 101,Bottom,4.94,3.16,0.3
+HI 001,Bottom,4.54,2.02,0.2
+EMG 010,Bottom,4.94,0.88,0.1

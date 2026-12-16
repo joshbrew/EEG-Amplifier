@@ -1,0 +1,4 @@
+﻿Mode,SJ1 L,SJ2 M,SJ3 H,Description
+EEG 91x,closed,open,closed,"1-45, 30-50 or 0.5-100 Hz in software"
+EEG 402x,open,open,closed,Same digital bands. Less headroom.
+EMG 30x,open,closed,open,20-450 Hz in software
