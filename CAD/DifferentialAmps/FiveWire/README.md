@@ -2,7 +2,7 @@
 
 These five layouts take a differential input and provide a single-ended output centered on the buffered midpoint. Choose a mechanical layout below. The snap and lead versions use the same input circuit.
 
-[Parts by layout](BOM.csv) · [Placement coordinates](Placement.csv) · [Four-wire family](../../../README.md)
+[Parts by layout](BOM.csv) · [Placement coordinates](Placement.csv) · [Four-wire family](../README.md)
 
 ## JP2 wiring
 
